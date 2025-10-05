@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>🌕 Trung Thu 10A2 — Tên học sinh 🌕</title>
+<style>
+  :root{
+    --bg1: #061028;
+    --bg2: #00121f;
+    --neon1: #ff6ec7;
+    --neon2: #6ef0ff;
+    --neon3: #ffd86e;
+    --neon4: #9bff9b;
+    --soft: rgba(255,255,255,0.06);
+  }
+
+  html,body{height:100%;margin:0;padding:0;font-family: "Segoe UI", Tahoma, sans-serif;background:
+    radial-gradient(circle at 10% 10%, rgba(255,240,200,0.03), transparent 10%),
+    linear-gradient(180deg,var(--bg1),var(--bg2)); color:#ffdff0; overflow:hidden;}
+
+  /* Header */
+  .title{
+    text-align:center;
+    margin-top:46px;
+    z-index:20;
+    position:relative;
+  }
+  h1{
+    margin:0;
+    font-size:2.6rem;
+    color: #ffd6f6;
+    text-shadow:
+      0 0 8px rgba(255,110,199,0.5),
+      0 0 20px rgba(110,240,255,0.12);
+    letter-spacing:1px;
+  }
+  .subtitle{
+    margin-top:8px;
+    color: #ffe6f3;
+    opacity:0.9;
+    font-size:1.05rem;
+    text-shadow: 0 0 8px rgba(255,200,230,0.08);
+  }
+
+  /* Moon */
+  .moon{
+    position:absolute;
+    right:60px;
+    top:40px;
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #fff9d8, #fff0b5 40%, #f7e2a0 60%);
+    box-shadow: 0 0 60px 20px rgba(255,240,180,0.25), 0 0 120px 40px rgba(255,240,180,0.06);
+    z-index:5;
+  }
+
+  /* Names display area */
+  .nameWrap{
+    position:absolute;
+    left:50%;
+    top:45%;
+    transform:translate(-50%,-50%);
+    width:90%;
+    max-width:1000px;
+    height:220px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+    z-index:30;
+  }
+
+  .nameCard{
+    display:inline-block;
+    padding:24px 36px;
+    border-radius:18px;
+    backdrop-filter: blur(6px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  }
+
+  .nameText{
+    font-size:2.2rem;
+    font-weight:700;
+    letter-spacing:1px;
+    margin:0;
+    padding:0;
+    color:#ffffff;
+    text-align:center;
+    text-transform: none;
+    filter: drop-shadow(0 6px 18px rgba(155,255,155,0.06));
+  }
+
+  /* Neon glows (will be applied per-color via JS) */
+  .glow {
+    animation: neonPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes neonPulse{
+    0%{ text-shadow: 0 0 6px rgba(255,110,199,0.8), 0 0 12px rgba(110,240,255,0.08), 0 0 20px rgba(255,216,110,0.03); transform: scale(1); }
+    50%{ text-shadow: 0 0 18px rgba(255,110,199,1), 0 0 34px rgba(110,240,255,0.18), 0 0 50px rgba(155,255,155,0.08); transform: scale(1.04); }
+    100%{ text-shadow: 0 0 6px rgba(255,110,199,0.8), 0 0 12px rgba(110,240,255,0.08), 0 0 20px rgba(255,216,110,0.03); transform: scale(1); }
+  }
+
+  /* small note area */
+  .note{
+    position:absolute;
+    top: calc(45% + 140px);
+    left:50%;
+    transform:translateX(-50%);
+    color:#ffe7f6;
+    font-size:1rem;
+    z-index:28;
+    text-shadow: 0 0 8px rgba(255,200,230,0.06);
+    width:90%;
+    max-width:1000px;
+    text-align:center;
+  }
+
+  /* Footer (class + GVCN) */
+  footer{
+    position:absolute;
+    bottom:22px;
+    width:100%;
+    text-align:center;
+    color: #ffd6f6;
+    z-index:20;
+    font-size:1rem;
+    text-shadow: 0 0 8px rgba(255,160,200,0.05);
+  }
+
+  /* Lanterns, Fireworks, Hearts (background) */
+  .bgLayer { position:absolute; inset:0; z-index:2; pointer-events:none; }
+  .lantern {
+    position:absolute;
+    width:44px; height:66px; border-radius:12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45), 0 0 18px rgba(255,200,230,0.06);
+    transform-origin:center;
+    opacity:0.95;
+  }
+  .lantern::before{
+    content:''; position:absolute; top:-14px; left:50%; width:3px; height:14px; background:gold; transform:translateX(-50%);
+  }
+
+  .fire {
+    position:absolute; width:6px; height:6px; border-radius:50%;
+    box-shadow: 0 0 10px rgba(255,255,255,0.6);
+  }
+
+  .heartSmall{
+    position:absolute; font-size:18px; opacity:0.9;
+  }
+
+  /* Responsive */
+  @media (max-width:520px){
+    .nameText{ font-size:1.6rem; }
+    .nameWrap{ height:160px; }
+    h1{ font-size:1.6rem; margin-top:36px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="moon" aria-hidden="true"></div>
+
+  <div class="title">
+    <h1>🌕 Chúc mừng Trung Thu — Lớp 10A2 🌕</h1>
+    <div class="subtitle">Từng tên một — tỏa sáng dưới trăng rằm ✨</div>
+  </div>
+
+  <div class="nameWrap" aria-live="polite">
+    <div class="nameCard">
+      <p id="nameText" class="nameText">...</p>
+    </div>
+  </div>
+
+  <div class="note" id="noteArea">
+    Chúc cả lớp 10A2: luôn đoàn kết — học giỏi — vui khỏe. Trung Thu vui vẻ mọi người nhé! 🎐
+  </div>
+
+  <footer>
+    GVCN: Dương Thị Thanh Thúy — <strong>Tập thể lớp 10A2</strong>
+  </footer>
+
+  <!-- Background dynamic items -->
+  <div class="bgLayer" id="bgLayer"></div>
+
+<script>
+/* ========================
+   Danh sách học sinh
+   ======================== */
+const names = [
+"Bùi Tường Vy",
+"Đỗ Đức Việt",
+"Nguyễn Đức Trọng",
+"Dương Đức Hải Anh",
+"Nguyễn Kim Việt",
+"Nguyễn Xuân Tú",
+"Nguyễn Đình Thiệu",
+"Đinh Văn Thịnh",
+"Nguyễn Hữu Thành",
+"Phạm Minh Thông",
+"Lương Đức Thao",
+"Phạm Bảo Sơn",
+"Nguyễn Nhất Sơn",
+"Nguyễn Viết Sơn",
+"Nguyễn Khắc Quân",
+"Nguyễn Văn Sang",
+"Nguyễn Hữu Tấn",
+"Nguyễn Trần Anh Nguyên",
+"Nguyễn Văn Phong",
+"Nguyễn Lan Phương",
+"Trần Đăng Quang",
+"Nguyễn Anh Quân",
+"Phạm Thị Ly",
+"Nguyễn Nhật Minh",
+"Vũ Thị Trà My",
+"Nguyễn Thị Kim Ngân",
+"Trần Hải Nam",
+"Nguyễn Đăng Nam",
+"Đặng Văn Hưng",
+"Nguyễn Ngọc Diễm Hương",
+"Nguyễn Trọng Khánh",
+"Lê Thị Phương Linh",
+"Trần Văn Mạnh",
+"Nguyễn Thị Hòa",
+"Trần Công Hải",
+"Vũ Đức Hùng",
+"Tạ Gia Huy",
+"Nguyễn Đăng Dương",
+"Nguyễn Thành Đạt",
+"Triệu Hà Anh",
+"Nguyễn Thị Ngọc Ánh",
+"Vũ Việt Bách",
+"Nguyễn Kim Khánh Duy",
+"Nguyễn Văn Khánh Duy",
+"Nguyễn Vĩnh Thành Gia",
+"Trần Văn Việt Anh",
+"Phạm Thành Việt Anh"
+];
+
+/* ========================
+   Hiển thị tên lần lượt
+   ======================== */
+const nameText = document.getElementById('nameText');
+let idx = 0;
+
+// colors for neon glows
+const colorSets = [
+  { color:"#ff6ec7", glow:"0 0 14px #ff6ec7, 0 0 32px rgba(255,110,199,0.18)" },
+  { color:"#6ef0ff", glow:"0 0 14px #6ef0ff, 0 0 32px rgba(110,240,255,0.18)" },
+  { color:"#ffd86e", glow:"0 0 14px #ffd86e, 0 0 32px rgba(255,216,110,0.18)" },
+  { color:"#9bff9b", glow:"0 0 14px #9bff9b, 0 0 32px rgba(155,255,155,0.12)" }
+];
+
+function showNextName() {
+  const name = names[idx];
+  const cs = colorSets[idx % colorSets.length];
+
+  nameText.textContent = name;
+  // apply neon color + glow
+  nameText.style.color = cs.color;
+  nameText.style.textShadow = cs.glow;
+  nameText.classList.add('glow');
+
+  // small subtitle update
+  const note = document.getElementById('noteArea');
+  note.style.opacity = '1';
+
+  // display duration: fade in 600ms, hold 1800ms, fade out 600ms
+  nameText.animate([
+    { opacity:0, transform: 'translateY(8px) scale(.98)' },
+    { opacity:1, transform: 'translateY(0) scale(1)' }
+  ], { duration:600, easing:'cubic-bezier(.2,.9,.2,1)' });
+
+  // after hold time, fade out then change
+  setTimeout(()=> {
+    nameText.animate([
+      { opacity:1, transform: 'translateY(0) scale(1)' },
+      { opacity:0, transform: 'translateY(-8px) scale(.98)' }
+    ], { duration:600, easing:'ease-in' });
+    idx = (idx + 1) % names.length;
+  }, 2400);
+}
+
+// start the loop
+showNextName();
+setInterval(showNextName, 3000);
+
+/* ========================
+   Background effects:
+   lanterns flying up, hearts, fireworks
+   ======================== */
+const bg = document.getElementById('bgLayer');
+
+function createLantern(){
+  const el = document.createElement('div');
+  el.className = 'lantern';
+  const left = Math.random() * 100; // %
+  el.style.left = left + 'vw';
+  // random color gradient
+  const hue = Math.floor(Math.random()*360);
+  el.style.background = `linear-gradient(180deg, hsl(${hue} 80% 70%), hsl(${(hue+30)%360} 70% 55%))`;
+  const dur = 7000 + Math.random() * 7000;
+  el.style.transition = `transform ${dur}ms linear, opacity ${dur}ms linear`;
+  bg.appendChild(el);
+
+  // animate: from bottom to top with a bit of horizontal drift
+  requestAnimationFrame(()=> {
+    el.style.transform = `translate(${(Math.random()-0.5)*60}vw, -140vh)`;
+    el.style.opacity = '0';
+  });
+  setTimeout(()=> el.remove(), dur + 200);
+}
+
+function createHeart(){
+  const h = document.createElement('div');
+  h.className = 'heartSmall';
+  h.textContent = '💖';
+  h.style.left = (Math.random()*90) + 'vw';
+  h.style.top = (60 + Math.random()*30) + 'vh';
+  h.style.opacity = '0.95';
+  const dur = 5000 + Math.random()*4000;
+  h.style.transition = `transform ${dur}ms linear, opacity ${dur}ms linear`;
+  bg.appendChild(h);
+  requestAnimationFrame(()=> {
+    h.style.transform = `translateY(-110vh) scale(1.4)`;
+    h.style.opacity = '0';
+  });
+  setTimeout(()=> h.remove(), dur + 200);
+}
+
+function createFirework(){
+  const x = Math.random()*100;
+  const y = 10 + Math.random()*40; // in vh
+  const count = 18 + Math.floor(Math.random()*14);
+  for(let i=0;i<count;i++){
+    const p = document.createElement('div');
+    p.className = 'fire';
+    p.style.left = x + 'vw';
+    p.style.top = y + 'vh';
+    const hue = Math.floor(Math.random()*360);
+    p.style.background = `hsl(${hue} 90% 65%)`;
+    p.style.opacity = '0.0';
+    p.style.transform = 'translate(0,0) scale(0.1)';
+    bg.appendChild(p);
+    // animate using requestAnimationFrame + setTimeout
+    (function(el, i){
+      const angle = (Math.PI*2) * (i/count);
+      const r = 6 + Math.random()*16;
+      const dx = Math.cos(angle) * (r);
+      const dy = Math.sin(angle) * (r);
+      setTimeout(()=> {
+        el.style.transition = `transform 900ms cubic-bezier(.2,.8,.2,1), opacity 900ms linear`;
+        el.style.opacity = '1';
+        el.style.transform = `translate(${dx}vw, ${dy}vh) scale(1)`;
+      }, i*15);
+      setTimeout(()=> {
+        el.style.opacity='0';
+        setTimeout(()=> el.remove(), 600);
+      }, 900 + i*15);
+    })(p,i);
+  }
+}
+
+/* intervals */
+setInterval(createLantern, 800);   // lantern often
+setInterval(createHeart, 600);     // hearts often
+setInterval(createFirework, 1600); // fireworks occasionally
+
+/* Accessibility: pause/resume on click */
+let paused=false;
+document.addEventListener('keydown', (e)=>{
+  if(e.key === ' ' || e.key === 'Spacebar') togglePause();
+});
+document.addEventListener('click', togglePause);
+
+function togglePause(){
+  paused = !paused;
+  const note = document.getElementById('noteArea');
+  if(paused){
+    note.textContent = 'Đã tạm dừng các hiệu ứng — bấm hoặc nhấn Space để tiếp tục';
+    // stop creating new background items by clearing intervals and reassign later
+    clearAllIntervals();
+  } else {
+    note.textContent = 'Chúc cả lớp 10A2: luôn đoàn kết — học giỏi — vui khỏe. Trung Thu vui vẻ mọi người nhé! 🎐';
+    restartIntervals();
+  }
+}
+
+/* store interval ids to clear/restart */
+let intervals = [];
+function setI(fn, t){ intervals.push( setInterval(fn,t) ); }
+function clearAllIntervals(){ intervals.forEach(id=>clearInterval(id)); intervals=[]; }
+function restartIntervals(){
+  // re-register
+  setI(createLantern, 800);
+  setI(createHeart, 600);
+  setI(createFirework, 1600);
+  // name cycle also
+  setI(showNextName, 3000);
+}
+
+/* initial intervals (so they can be cleared by clearAllIntervals) */
+clearAllIntervals();
+setI(createLantern, 800);
+setI(createHeart, 600);
+setI(createFirework, 1600);
+// name cycle
+setI(showNextName, 3000);
+
+</script>
+</body>
+</html>
